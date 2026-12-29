@@ -35,6 +35,8 @@ Once released to PyPI, the normal end-user installation will be:
 python -m pip install openneuroindex
 ```
 
+Installing from PyPI installs the library, CLI, and Python dependencies. It does not silently contact an archive or download metadata during `pip install`. Metadata downloads are explicit so installations remain predictable, reproducible, and safe in restricted environments.
+
 The package also provides the `openneuroindex` command and can be run as a module:
 
 ```bash
@@ -59,6 +61,30 @@ Until the first PyPI release is published, install directly from GitHub:
 ```bash
 python -m pip install "git+https://github.com/techerrorNR/OpenNeuroIndex.git"
 ```
+
+## Getting metadata after installation
+
+After installation, metadata is obtained with an explicit sync:
+
+```bash
+openneuroindex sync
+```
+
+The sync command reads reviewed OpenNeuro accession/version pairs from `metadata/sources.json`, downloads permitted metadata only, and writes a local JSONL catalogue. It never downloads raw recordings. The current release starts with an empty source list by design; add approved entries before syncing:
+
+```json
+[
+  {"source": "openneuro", "accession": "DATASET_ID", "version": "VERSION"}
+]
+```
+
+Then search the resulting catalogue:
+
+```bash
+openneuroindex search --catalogue metadata/catalogue.jsonl --modality EEG
+```
+
+The planned first-run setup command and automatic public catalogue bootstrap are not implemented yet. Do not expect `pip install` itself to create or download a catalogue.
 
 EEG dependencies are separate:
 
