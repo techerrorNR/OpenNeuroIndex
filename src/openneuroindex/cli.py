@@ -7,6 +7,7 @@ from .catalogue.search import SearchFilters
 from .catalogue.sync import sync_openneuro
 from .client import Client
 from .connectors.openneuro import OpenNeuroConnector
+from .schemas.modalities import SUPPORTED_MODALITIES
 
 app = typer.Typer(help="Local-first neuroscience dataset discovery.")
 
@@ -49,6 +50,16 @@ def sync(
     """Sync explicitly listed published OpenNeuro snapshots."""
     records = sync_openneuro(sources, output)
     typer.echo(f"catalogue records: {len(records)}")
+
+
+@app.command()
+def modalities(json_output: bool = typer.Option(False, "--json")) -> None:
+    """List normalized modality labels supported by search and the catalogue UI."""
+    if json_output:
+        typer.echo(json.dumps(list(SUPPORTED_MODALITIES)))
+    else:
+        for modality in SUPPORTED_MODALITIES:
+            typer.echo(modality)
 
 
 if __name__ == "__main__":

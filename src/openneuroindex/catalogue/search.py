@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from openneuroindex.schemas.dataset import DatasetRecord
+from openneuroindex.schemas.modalities import canonical_modality
 
 
 @dataclass(frozen=True)
@@ -23,9 +24,13 @@ def search_records(records: list[DatasetRecord], filters: SearchFilters) -> list
             continue
         if filters.source and record.source.casefold() != filters.source.casefold():
             continue
-        if filters.modality and filters.modality.casefold() not in {
-            m.casefold() for m in record.modalities
-        }:
+        normalized_modalities = {
+            canonical_modality(modality).casefold() for modality in record.modalities
+        }
+        if (
+            filters.modality
+            and canonical_modality(filters.modality).casefold() not in normalized_modalities
+        ):
             continue
         if filters.min_participants is not None:
             if record.participant_count is None and not filters.include_unknown:

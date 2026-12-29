@@ -51,6 +51,14 @@ openneuroindex search --catalogue tests/fixtures/catalogue.jsonl --min-participa
 
 Search supports `--query`, `--modality`, `--source`, `--min-participants`, and `--include-unknown`. Unknown participant counts do not satisfy numeric filters unless `--include-unknown` is supplied.
 
+List the normalized modality vocabulary:
+
+```bash
+openneuroindex modalities
+```
+
+The current vocabulary contains EEG, fMRI, MRI, MEG, Neural spikes, Electrophysiology, and Behavioural. These are supported search labels, not a claim that the current local catalogue contains a live dataset for every label. Source-specific labels remain preserved when they do not map to this vocabulary.
+
 ### Inspect a published OpenNeuro version
 
 ```bash
