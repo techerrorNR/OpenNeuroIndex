@@ -15,6 +15,51 @@ This repository currently contains the first MVP milestone:
 
 The project is research software only. It is not a clinical, diagnostic, or data-hosting service.
 
+## Why OpenNeuroIndex?
+
+Neuroscience data discovery is often split across archive web pages, source-specific APIs, versioned snapshots, and local scripts. OpenNeuroIndex provides a small, inspectable layer between those sources and a researcher's workstation:
+
+- discover datasets through reusable metadata rather than copying recordings;
+- keep source versions, identifiers, licenses, and provenance visible;
+- search locally after a permitted metadata sync;
+- make later download and processing decisions explicit and reproducible;
+- support multiple modalities without pretending that they are scientifically interchangeable.
+
+The design is intentionally local-first. Researchers keep control of downloaded data and processing; the public repository contains code, documentation, fixtures, and permitted metadata only.
+
+## Project status
+
+| Area | Status |
+| --- | --- |
+| Python package and CLI | Working MVP |
+| OpenNeuro version inspection | Working read-only connector |
+| Offline JSONL search | Working |
+| Modality vocabulary | Working: 7 normalized labels |
+| Fixture-backed tests | Working: offline and network-independent |
+| Cross-platform CI | Configured for Linux, Windows, and macOS |
+| GitHub Pages landing page | Configured |
+| PyPI publishing | Configured through GitHub Trusted Publishing |
+| Public catalogue sync | Configuration-driven; source list starts empty |
+| Raw downloads, EEG processing, DANDI | Planned |
+
+This status is deliberately conservative: a configured workflow is not described as a successful live service until it has been exercised against the relevant source and deployment settings.
+
+## Example research workflow
+
+```text
+install package
+      ↓
+configure reviewed source/version metadata
+      ↓
+sync permitted metadata locally
+      ↓
+search and inspect datasets
+      ↓
+plan a small, explicit file selection
+      ↓
+download/process locally in a later milestone
+```
+
 ## Requirements
 
 - Python 3.11 or newer
@@ -186,15 +231,59 @@ The metadata workflow follows the same scheduled/manual update pattern as OpenGr
 
 ## Roadmap
 
-Planned milestones, not yet implemented commands:
+Planned milestones and possible future contributions:
 
-1. Versioned public catalogue sync with local DuckDB search.
-2. Selective file manifests, BIDS dependency resolution, and safe resumable downloads.
-3. Local EEG quality reports, configurable preprocessing, statistics, and provenance exports.
-4. DANDI/NWB metadata integration and cross-archive comparison.
-5. Static catalogue website, notebooks, and PyPI release automation.
+### 1. Catalogue and discovery
 
-No scheduled sync, remote deployment, or automatic catalogue update is claimed to be active by this repository.
+- verify and populate a versioned public metadata catalogue;
+- add DuckDB/Parquet indexes for larger local catalogues;
+- support pagination, ranking, compare views, DOI links, and freshness indicators;
+- preserve source-specific fields while mapping search labels deterministically.
+
+### 2. Safe selective downloads
+
+- list versioned assets on demand;
+- resolve BIDS sidecars, events, channels, electrodes, and inherited metadata;
+- generate reviewable manifests with known and unknown sizes;
+- add HTTPS retries, rate limits, range-resume support, checksums, and atomic writes;
+- refuse path traversal, silent overwrite, and credentials in logs.
+
+### 3. Local EEG quality and processing
+
+- add MNE/MNE-BIDS readers for supported formats;
+- produce pre-cleaning quality reports for sampling, channels, missingness, clipping, annotations, and line noise;
+- provide explicit filter, reference, resampling, and bad-channel recipes;
+- calculate documented PSD and band-power features;
+- export derivatives, reports, statistics, and provenance without modifying raw inputs.
+
+### 4. Cross-archive research
+
+- add public DANDI metadata and NWB asset selection;
+- compare datasets by modality, units, task, sampling rate, channels, access, and version;
+- add later connectors for other public archives only after reviewing their APIs, licenses, and access rules;
+- represent incompatibility and missing metadata instead of flattening unlike modalities.
+
+### 5. Researcher experience and community
+
+- publish notebooks using small, reproducible fixtures;
+- add accessible catalogue cards and compare pages;
+- provide stable Python API documentation and examples;
+- add optional local UI without requiring a hosted backend;
+- maintain source verification notes and dependency-license audits;
+- invite contributions for connectors, fixtures, validation rules, documentation, and accessibility.
+
+No future item should silently mirror raw recordings, collect participant records, bypass controlled-access gates, or make clinical claims.
+
+## Good first contributions
+
+- add a schema or search-filter test;
+- improve an error message or CLI example;
+- review and document an official source API or metadata policy;
+- add an accessibility improvement to the static site;
+- implement a small connector fixture without network access;
+- improve type annotations, documentation, or Windows/macOS compatibility.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) before contributing. New source integrations should include official documentation links, reuse-policy notes, fixture responses, and tests for partial or changed API responses.
 
 ## Licensing and citation
 
