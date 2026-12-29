@@ -4,6 +4,7 @@ from pathlib import Path
 import typer
 
 from .catalogue.search import SearchFilters
+from .catalogue.sync import sync_openneuro
 from .client import Client
 from .connectors.openneuro import OpenNeuroConnector
 
@@ -38,6 +39,16 @@ def inspect(key: str, json_output: bool = typer.Option(False, "--json")) -> None
         else f"{record.key}: {record.title}\n{record.canonical_url}"
     )
     typer.echo(output)
+
+
+@app.command()
+def sync(
+    sources: Path = typer.Option(Path("metadata/sources.json"), exists=True, readable=True),
+    output: Path = typer.Option(Path("metadata/catalogue.jsonl")),
+) -> None:
+    """Sync explicitly listed published OpenNeuro snapshots."""
+    records = sync_openneuro(sources, output)
+    typer.echo(f"catalogue records: {len(records)}")
 
 
 if __name__ == "__main__":

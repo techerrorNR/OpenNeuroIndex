@@ -8,7 +8,9 @@ from openneuroindex.schemas.dataset import DatasetRecord
 def read_jsonl(path: str | Path) -> list[DatasetRecord]:
     source = Path(path)
     return [
-        DatasetRecord.model_validate_json(line)
+        DatasetRecord.model_validate(
+            {key: value for key, value in json.loads(line).items() if key != "key"}
+        )
         for line in source.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]

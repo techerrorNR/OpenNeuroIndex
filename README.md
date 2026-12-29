@@ -117,6 +117,8 @@ Every push to `main` and every pull request targeting `main` runs the test and R
 
 The repository also contains a static GitHub Pages landing page in [`site/`](site/). To activate deployment, open the repository’s **Settings → Pages** page and select **GitHub Actions** as the source. After that, pushes changing `site/` or the Pages workflow can deploy the site.
 
+The metadata workflow follows the same scheduled/manual update pattern as OpenGraha. It reads only explicitly listed published snapshots from [`metadata/sources.json`](metadata/sources.json), validates the resulting records through the typed connector, and commits `metadata/catalogue.jsonl` only when content changes. The source list currently starts empty by design; add reviewed `openneuro` accession/version pairs before enabling a live sync.
+
 ## Roadmap
 
 Planned milestones, not yet implemented commands:
