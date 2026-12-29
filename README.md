@@ -113,6 +113,8 @@ ruff check .
 
 Tests use mocked HTTP responses and local fixtures, so they do not download scientific datasets or require live service access.
 
+Every push to `main` and every pull request targeting `main` runs the test and Ruff checks on Ubuntu, Windows, and macOS with Python 3.11, 3.12, and 3.13. The workflow uses read-only repository permissions.
+
 ## Roadmap
 
 Planned milestones, not yet implemented commands:
