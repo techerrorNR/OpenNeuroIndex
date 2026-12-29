@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+title: OpenNeuroIndex
+message: "If you use OpenNeuroIndex, please cite the repository and the source datasets separately."
+type: software
+authors:
+  - name: techerrorNR
+version: 0.1.0
+license: MIT

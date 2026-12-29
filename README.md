@@ -1,34 +1,130 @@
 # OpenNeuroIndex
 
-Metadata-first, local-first neuroscience dataset discovery. The first milestone provides a typed Python API, a read-only OpenNeuro GraphQL connector, deterministic JSONL catalogues, offline search, and an inspect CLI. It is research software, not a clinical or diagnostic tool.
+**Less time searching. More time researching the brain.**
 
-## Install
+OpenNeuroIndex is a metadata-first, local-first toolkit for discovering and comparing public neuroscience datasets. It keeps catalogue work lightweight and reproducible: researchers search permitted metadata locally, inspect published dataset versions, and plan future downloads without mirroring raw recordings into GitHub.
+
+This repository currently contains the first MVP milestone:
+
+- typed Pydantic schemas for datasets and assets;
+- a read-only OpenNeuro GraphQL connector;
+- deterministic JSONL catalogue storage;
+- offline catalogue search;
+- a small Python API and command-line interface;
+- fixture-backed tests that run without network access.
+
+The project is research software only. It is not a clinical, diagnostic, or data-hosting service.
+
+## Requirements
+
+- Python 3.11 or newer
+- Network access only for live OpenNeuro inspection
+- No account or cloud database is required for offline search
+
+## Installation
 
 ```bash
+git clone https://github.com/techerrorNR/OpenNeuroIndex.git
+cd OpenNeuroIndex
 python -m pip install -e ".[dev]"
 ```
 
-## Search an offline catalogue
+EEG dependencies are separate:
+
+```bash
+python -m pip install -e ".[eeg,dev]"
+```
+
+## Command-line usage
+
+### Search an offline catalogue
 
 ```bash
 openneuroindex search --catalogue tests/fixtures/catalogue.jsonl --modality EEG --query memory
-openneuroindex search --catalogue tests/fixtures/catalogue.jsonl --json
 ```
 
-## Inspect a published version
+Use JSON output for scripts:
+
+```bash
+openneuroindex search --catalogue tests/fixtures/catalogue.jsonl --min-participants 50 --json
+```
+
+Search supports `--query`, `--modality`, `--source`, `--min-participants`, and `--include-unknown`. Unknown participant counts do not satisfy numeric filters unless `--include-unknown` is supplied.
+
+### Inspect a published OpenNeuro version
 
 ```bash
 openneuroindex inspect openneuro:ds000001:1.0.0 --json
 ```
 
-Inspect performs a live read-only request and may require network access. Dataset identifiers and versions in examples are placeholders unless a source confirms them. The downloader, catalogue sync, EEG processing, DANDI connector, and website are later milestones and are intentionally not represented as working commands yet.
+This makes a read-only request to OpenNeuro’s documented GraphQL API. The accession and version above are examples; verify that a dataset and snapshot exist before using them. The command does not download recordings and package import has no network side effects.
 
-## Development
+## Python API
+
+```python
+from openneuroindex import Client
+from openneuroindex.catalogue.search import SearchFilters
+
+client = Client(catalogue="tests/fixtures/catalogue.jsonl")
+records = client.search(SearchFilters(modality="EEG", query="memory"))
+
+for record in records:
+    print(record.key, record.title)
+```
+
+For live OpenNeuro metadata:
+
+```python
+from openneuroindex.connectors.openneuro import OpenNeuroConnector
+
+connector = OpenNeuroConnector()
+record = connector.inspect("ds000001", "1.0.0")
+assets = connector.assets("ds000001", "1.0.0")
+connector.close()
+```
+
+## Architecture
+
+```text
+src/openneuroindex/
+  schemas/       Typed dataset and asset records
+  connectors/    Read-only source integrations
+  catalogue/     JSONL persistence and deterministic search
+  client.py      Public Python API
+  cli.py         Typer command-line interface
+tests/           Offline fixtures and unit tests
+docs/            Source verification and policy notes
+```
+
+The stable dataset key is `source:accession:version`. Unknown metadata remains null; values are not fabricated. Source identifiers, canonical URLs, and provenance are retained where available.
+
+## Privacy and data boundaries
+
+OpenNeuroIndex does not publish raw recordings, participant identifiers, credentials, unpublished files, embargoed files, or patient-level records. Dataset rights remain with the original owners. Public accessibility does not automatically mean that redistribution is permitted.
+
+Local downloads and processing are researcher-controlled and should remain outside version control. See [DATA_POLICY.md](DATA_POLICY.md), [SECURITY.md](SECURITY.md), and [docs/sources.md](docs/sources.md).
+
+## Development and tests
 
 ```bash
 pytest
 ruff check .
 ```
 
-See [docs/sources.md](docs/sources.md) for API and policy references. Original code is MIT; dataset rights remain with the original source owners.
-# OpenNeuroIndex
+Tests use mocked HTTP responses and local fixtures, so they do not download scientific datasets or require live service access.
+
+## Roadmap
+
+Planned milestones, not yet implemented commands:
+
+1. Versioned public catalogue sync with local DuckDB search.
+2. Selective file manifests, BIDS dependency resolution, and safe resumable downloads.
+3. Local EEG quality reports, configurable preprocessing, statistics, and provenance exports.
+4. DANDI/NWB metadata integration and cross-archive comparison.
+5. Static catalogue website, notebooks, and PyPI release automation.
+
+No scheduled sync, remote deployment, or automatic catalogue update is claimed to be active by this repository.
+
+## Licensing and citation
+
+Original source code is MIT licensed. Dataset licenses and citation requirements remain with each source archive and dataset. Please cite the source dataset separately when using catalogue results. See [CITATION.cff](CITATION.cff) and [LICENSE](LICENSE).
