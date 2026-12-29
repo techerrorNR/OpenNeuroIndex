@@ -42,6 +42,18 @@ openneuroindex modalities
 python -m openneuroindex modalities
 ```
 
+## Publishing a release
+
+The repository includes [`publish.yml`](.github/workflows/publish.yml). It builds the wheel and source distribution, then publishes them to PyPI using Trusted Publishing when a GitHub Release is marked **published**. The PyPI pending publisher should use repository `techerrorNR/OpenNeuroIndex`, workflow `publish.yml`, and environment `pypi`.
+
+To publish version `0.1.0`:
+
+1. Update the version in `pyproject.toml` and `src/openneuroindex/__init__.py`.
+2. Commit and push the version change.
+3. Create a matching Git tag and GitHub Release, then click **Publish release**.
+4. Wait for the `Publish Python package` workflow to finish.
+5. Install it with `python -m pip install openneuroindex`.
+
 Until the first PyPI release is published, install directly from GitHub:
 
 ```bash
