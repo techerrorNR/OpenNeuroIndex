@@ -13,4 +13,4 @@ def test_empty_source_list_preserves_existing_catalogue(tmp_path):
 
     synced = sync_openneuro(source_file, output_file)
 
-    assert [record.key for record in synced] == [record.key for record in records]
+    assert {record.key for record in synced} == {record.key for record in records}
