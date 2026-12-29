@@ -29,6 +29,25 @@ cd OpenNeuroIndex
 python -m pip install -e ".[dev]"
 ```
 
+Once released to PyPI, the normal end-user installation will be:
+
+```bash
+python -m pip install openneuroindex
+```
+
+The package also provides the `openneuroindex` command and can be run as a module:
+
+```bash
+openneuroindex modalities
+python -m openneuroindex modalities
+```
+
+Until the first PyPI release is published, install directly from GitHub:
+
+```bash
+python -m pip install "git+https://github.com/techerrorNR/OpenNeuroIndex.git"
+```
+
 EEG dependencies are separate:
 
 ```bash
