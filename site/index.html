@@ -14,6 +14,7 @@
       code { background: #eef2f7; border-radius: 5px; padding: .15rem .35rem; }
       pre { overflow-x: auto; background: #172033; color: #f6f8fb; padding: 1rem; border-radius: 8px; }
       a { color: #1459a6; }
+      .links { display: flex; flex-wrap: wrap; gap: 1rem; }
     </style>
   </head>
   <body>
@@ -21,18 +22,27 @@
       <article class="card">
         <h1>OpenNeuroIndex</h1>
         <p><strong>Less time searching. More time researching the brain.</strong></p>
-        <p>Metadata-first, local-first neuroscience dataset discovery.</p>
+        <p>Metadata-first, local-first neuroscience dataset discovery for reproducible research.</p>
         <h2>Current MVP</h2>
         <ul>
           <li>Typed dataset and asset schemas</li>
           <li>Read-only OpenNeuro GraphQL inspection</li>
           <li>Deterministic JSONL catalogue storage</li>
           <li>Offline search and command-line tools</li>
+          <li>EEG, fMRI, MRI, MEG, neural spikes, electrophysiology, and behavioural labels</li>
         </ul>
-        <h2>Try it locally</h2>
-        <pre><code>python -m pip install -e ".[dev]"
-openneuroindex search --catalogue tests/fixtures/catalogue.jsonl --modality EEG</code></pre>
-        <p><a href="https://github.com/techerrorNR/OpenNeuroIndex">View the source on GitHub</a></p>
+        <h2>Install</h2>
+        <pre><code>python -m pip install openneuroindex
+openneuroindex modalities</code></pre>
+        <h2>Get metadata</h2>
+        <p>Installation does not silently contact an archive. Add reviewed dataset/version pairs to a local <code>metadata/sources.json</code>, then run:</p>
+        <pre><code>openneuroindex sync
+openneuroindex search --catalogue metadata/catalogue.jsonl --modality EEG</code></pre>
+        <p class="links">
+          <a href="https://github.com/techerrorNR/OpenNeuroIndex">Source code</a>
+          <a href="https://github.com/techerrorNR/OpenNeuroIndex/blob/main/README.md">Documentation</a>
+          <a href="https://pypi.org/project/openneuroindex/">PyPI package</a>
+        </p>
         <p><small>Research software only; not a clinical or diagnostic tool.</small></p>
       </article>
     </main>
