@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenNeuroIndex</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, sans-serif; }
+      body { margin: 0; color: #172033; background: #f6f8fb; }
+      main { max-width: 780px; margin: 0 auto; padding: 4rem 1.25rem; }
+      .card { background: white; border: 1px solid #dfe5ee; border-radius: 14px; padding: 2rem; box-shadow: 0 8px 30px #17203312; }
+      h1 { margin-top: 0; font-size: 2.4rem; }
+      h2 { margin-top: 2rem; }
+      code { background: #eef2f7; border-radius: 5px; padding: .15rem .35rem; }
+      pre { overflow-x: auto; background: #172033; color: #f6f8fb; padding: 1rem; border-radius: 8px; }
+      a { color: #1459a6; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article class="card">
+        <h1>OpenNeuroIndex</h1>
+        <p><strong>Less time searching. More time researching the brain.</strong></p>
+        <p>Metadata-first, local-first neuroscience dataset discovery.</p>
+        <h2>Current MVP</h2>
+        <ul>
+          <li>Typed dataset and asset schemas</li>
+          <li>Read-only OpenNeuro GraphQL inspection</li>
+          <li>Deterministic JSONL catalogue storage</li>
+          <li>Offline search and command-line tools</li>
+        </ul>
+        <h2>Try it locally</h2>
+        <pre><code>python -m pip install -e ".[dev]"
+openneuroindex search --catalogue tests/fixtures/catalogue.jsonl --modality EEG</code></pre>
+        <p><a href="https://github.com/techerrorNR/OpenNeuroIndex">View the source on GitHub</a></p>
+        <p><small>Research software only; not a clinical or diagnostic tool.</small></p>
+      </article>
+    </main>
+  </body>
+</html>

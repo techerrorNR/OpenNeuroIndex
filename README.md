@@ -115,6 +115,8 @@ Tests use mocked HTTP responses and local fixtures, so they do not download scie
 
 Every push to `main` and every pull request targeting `main` runs the test and Ruff checks on Ubuntu, Windows, and macOS with Python 3.11, 3.12, and 3.13. The workflow uses read-only repository permissions.
 
+The repository also contains a static GitHub Pages landing page in [`site/`](site/). To activate deployment, open the repository’s **Settings → Pages** page and select **GitHub Actions** as the source. After that, pushes changing `site/` or the Pages workflow can deploy the site.
+
 ## Roadmap
 
 Planned milestones, not yet implemented commands:
