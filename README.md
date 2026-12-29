@@ -274,6 +274,18 @@ Planned milestones and possible future contributions:
 
 No future item should silently mirror raw recordings, collect participant records, bypass controlled-access gates, or make clinical claims.
 
+### 6. Long-term clinical research direction
+
+In a much later, separately validated project phase, OpenNeuroIndex may support research tools that help clinicians and researchers read structured MRI/DICOM studies and EEG recordings or reports. Possible capabilities include:
+
+- importing DICOM studies from an authorized local folder, archive, or physical media such as an MRI CD;
+- extracting technical metadata and organizing MRI series without changing the source files;
+- generating transparent MRI and EEG summaries, quality checks, and links to the underlying images or signals;
+- highlighting possible findings for a qualified clinician to review;
+- preserving an audit trail showing which source files, model version, and parameters produced each suggestion.
+
+This is not implemented and is not a promise of clinical performance. Any future clinical-facing tool must be assistive rather than autonomous: it must not diagnose, replace a doctor, or make treatment decisions. It would require de-identification or consent, strict access control, encryption, bias and failure analysis, expert-reviewed validation on representative data, human sign-off, and review of applicable medical-device and health-privacy requirements before real clinical use. Raw patient MRI/EEG files will never be added to this public repository.
+
 ## Good first contributions
 
 - add a schema or search-filter test;
