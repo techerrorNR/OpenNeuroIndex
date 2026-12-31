@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "source": "openneuro",
+    "accession": "ds000224",
+    "version": "1.0.1"
+  }
+]

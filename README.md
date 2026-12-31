@@ -39,7 +39,7 @@ The design is intentionally local-first. Researchers keep control of downloaded 
 | Cross-platform CI | Configured for Linux, Windows, and macOS |
 | GitHub Pages landing page | Configured |
 | PyPI publishing | Configured through GitHub Trusted Publishing |
-| Public catalogue sync | Configuration-driven; source list starts empty |
+| Public catalogue sync | Configuration-driven; one documented OpenNeuro snapshot configured |
 | Raw downloads, EEG processing, DANDI | Planned |
 
 This status is deliberately conservative: a configured workflow is not described as a successful live service until it has been exercised against the relevant source and deployment settings.
@@ -115,7 +115,7 @@ After installation, metadata is obtained with an explicit sync:
 openneuroindex sync
 ```
 
-The sync command reads reviewed OpenNeuro accession/version pairs from `metadata/sources.json`, downloads permitted metadata only, and writes a local JSONL catalogue. It never downloads raw recordings. The current release starts with an empty source list by design; add approved entries before syncing:
+The sync command reads reviewed OpenNeuro accession/version pairs from `metadata/sources.json`, downloads permitted metadata only, and writes a local JSONL catalogue. It never downloads raw recordings. One documented OpenNeuro snapshot is configured; add more approved entries as needed:
 
 ```json
 [
