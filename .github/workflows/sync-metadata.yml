@@ -38,7 +38,11 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- metadata/catalogue.jsonl
+          if [ -f metadata/catalogue.jsonl ]; then
+            git add -- metadata/catalogue.jsonl
+          else
+            echo 'No catalogue file was produced; the configured source list is empty.'
+          fi
           if git diff --cached --quiet; then
             echo 'No catalogue changes.'
           else
